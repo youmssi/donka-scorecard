@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==8.4.2", "ruff==0.14.3"]
+dev = ["pytest==8.4.2", "pytest-cov==7.0.0", "ruff==0.14.3"]
 
 [project.scripts]
 donka-scorecard = "donka_scorecard.cli:main"
@@ -27,6 +27,8 @@ packages = ["src/donka_scorecard"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# DNK-125: the same 70% line floor as the other Donka repositories.
+addopts = "--cov=donka_scorecard --cov-report=term-missing --cov-fail-under=70"
 
 [tool.ruff]
 line-length = 100
