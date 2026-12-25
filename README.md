@@ -1,17 +1,53 @@
-# donka-scorecard
+![donka-scorecard](.github/assets/banner.svg)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/youmssi/donka-scorecard/ci.yml?branch=develop&label=CI)](https://github.com/youmssi/donka-scorecard/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/youmssi/donka-scorecard/badge)](https://scorecard.dev/viewer/?uri=github.com/youmssi/donka-scorecard)
-[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-1d4f91)](LICENSE)
-[![Python 3.11 to 3.13](https://img.shields.io/badge/python-3.11%20%C2%B7%203.12%20%C2%B7%203.13-3776ab?logo=python&logoColor=white)](pyproject.toml)
-[![Part of Donka](https://img.shields.io/badge/part%20of-Donka-1d4f91)](https://github.com/youmssi/donka)
+<h1 align="center">donka-scorecard</h1>
 
-[Documentation](https://github.com/youmssi/donka-docs) · [Packs](https://github.com/youmssi/donka/blob/develop/packs/README.md) ·
-[Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Licence](LICENSE)
+<p align="center">
+    Build an explainable statistical scorecard and export it as a Donka pack
+</p>
 
-Build a binary statistical scorecard with [OptBinning](https://github.com/guillermo-navas-palencia/optbinning)
-and export it as a Donka pack (format v1). The tool runs on the data scientist's machine;
-training data is not uploaded to Studio or copied into the generated pack.
+<p align="center">
+    <a href="https://github.com/youmssi/donka-scorecard/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/youmssi/donka-scorecard/ci.yml?branch=develop&label=CI" alt="CI"/></a>
+    <a href="https://scorecard.dev/viewer/?uri=github.com/youmssi/donka-scorecard"><img src="https://api.securityscorecards.dev/projects/github.com/youmssi/donka-scorecard/badge" alt="OpenSSF Scorecard"/></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-1d4f91" alt="Licence: Apache-2.0"/></a>
+    <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%20%C2%B7%203.12%20%C2%B7%203.13-3776ab?logo=python&logoColor=white" alt="Python 3.11 to 3.13"/></a>
+    <a href="https://github.com/guillermo-navas-palencia/optbinning"><img src="https://img.shields.io/badge/OptBinning-1.0-1d4f91" alt="OptBinning 1.0"/></a>
+    <a href="https://github.com/youmssi/donka"><img src="https://img.shields.io/badge/part%20of-Donka-1d4f91" alt="Part of Donka"/></a>
+</p>
+
+<p align="center">
+    <a href="https://github.com/youmssi/donka-docs">Documentation</a> ·
+    <a href="https://github.com/youmssi/donka/blob/develop/packs/README.md">Packs</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a> ·
+    <a href="SECURITY.md">Security</a> ·
+    <a href="LICENSE">Licence</a>
+</p>
+
+## Introduction
+
+donka-scorecard builds a binary statistical scorecard with
+[OptBinning](https://github.com/guillermo-navas-palencia/optbinning) and exports it as a Donka
+pack (format v1), ready to import into [Donka Studio](https://github.com/youmssi/donka). It runs on
+the data scientist's machine: training data is not uploaded to Studio or copied into the pack.
+
+## Features
+
+- **Explainable points**: binned features and a logistic regression turned into points per bin
+- **An honest report**: Gini and KS on an out-of-time window, bin counts, sample sizes and the
+  limits of accepted-only data
+- **A pack Studio checks**: the decision graph, its input contract and sample scenarios that
+  Studio runs on import
+- **Nothing leaves the machine**: no upload, and no training row in the pack beyond the sample
+  scenarios drawn from the out-of-time window
+
+## How it fits
+
+```
+CSV + config ──▶ donka-scorecard ──▶ pack (graph, contract, scenarios) + model report
+                                         │
+                                         ▼
+                     Donka Studio: Projects → From a pack → test, approve, release
+```
 
 ## Quick start
 
@@ -46,6 +82,17 @@ validate target definitions, representativeness, fairness, calibration, performa
 regulations, and policy thresholds before use. Use synthetic or approved local data and keep
 training files out of version control.
 
-## Development
+## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under Apache-2.0.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Stories live in the
+[Studio backlog](https://github.com/youmssi/donka/tree/develop/docs/backlog).
+
+```sh
+uv sync --extra dev
+uv run ruff check .
+uv run pytest
+```
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE).
