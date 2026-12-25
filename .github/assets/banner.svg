@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="donka-scorecard: Statistical scorecards, exported as Donka packs.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#1d4f91"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <g fill="#8fb8ff" fill-opacity="0.35" stroke="#8fb8ff" stroke-opacity="0.7" stroke-width="2">
+    <rect x="780" y="200" width="44" height="50" rx="4"/>
+    <rect x="840" y="170" width="44" height="80" rx="4"/>
+    <rect x="900" y="130" width="44" height="120" rx="4"/>
+    <rect x="960" y="100" width="44" height="150" rx="4"/>
+    <rect x="1020" y="80" width="44" height="170" rx="4"/>
+  </g>
+  <path d="M770 250 H1090" stroke="#8fb8ff" stroke-opacity="0.6" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#cfe0ff" text-anchor="middle">
+    <text x="1150" y="170">pack</text>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.08" stroke="#8fb8ff" stroke-opacity="0.55" stroke-width="2"><rect x="1110" y="145" width="80" height="40" rx="10"/></g>
+  <g transform="translate(72,88) scale(0.875)"><rect width="64" height="64" rx="15" fill="#ffffff"/><g fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46 V36 M28 46 V28 M40 46 V22 M52 46 V16"/></g></g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="148" y="104" font-size="16" letter-spacing="3" fill="#8fb8ff" font-weight="600">DECISION MANAGEMENT</text>
+    <text x="146" y="146" font-size="40" font-weight="700" fill="#ffffff">donka-scorecard</text>
+    <text x="72" y="212" font-size="22" fill="#dbe6f7">Statistical scorecards, exported as Donka packs.</text>
+  </g>
+</svg>
