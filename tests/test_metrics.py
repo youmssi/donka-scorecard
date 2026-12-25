@@ -3,7 +3,11 @@ import math
 import numpy as np
 import pytest
 
-from donka_scorecard.metrics import numeric_population_stability, population_stability, woe_iv_by_bin
+from donka_scorecard.metrics import (
+    numeric_population_stability,
+    population_stability,
+    woe_iv_by_bin,
+)
 
 
 def test_independent_woe_iv_matches_a_worked_two_bin_example():
