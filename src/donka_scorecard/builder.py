@@ -12,7 +12,12 @@ import pandas as pd
 from optbinning import BinningProcess, Scorecard
 from sklearn.linear_model import LogisticRegression
 
-from .metrics import binary_metrics, numeric_population_stability, population_stability, woe_iv_by_bin
+from .metrics import (
+    binary_metrics,
+    numeric_population_stability,
+    population_stability,
+    woe_iv_by_bin,
+)
 
 
 def _read_config(path: Path) -> tuple[dict[str, Any], Path]:

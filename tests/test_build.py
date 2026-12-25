@@ -7,7 +7,6 @@ import pytest
 
 from donka_scorecard.builder import build
 
-
 ROOT = Path(__file__).parents[1]
 
 
