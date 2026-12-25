@@ -1,5 +1,14 @@
 # donka-scorecard
 
+[![CI](https://img.shields.io/github/actions/workflow/status/youmssi/donka-scorecard/ci.yml?branch=develop&label=CI)](https://github.com/youmssi/donka-scorecard/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/youmssi/donka-scorecard/badge)](https://scorecard.dev/viewer/?uri=github.com/youmssi/donka-scorecard)
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-1d4f91)](LICENSE)
+[![Python 3.11 to 3.13](https://img.shields.io/badge/python-3.11%20%C2%B7%203.12%20%C2%B7%203.13-3776ab?logo=python&logoColor=white)](pyproject.toml)
+[![Part of Donka](https://img.shields.io/badge/part%20of-Donka-1d4f91)](https://github.com/youmssi/donka)
+
+[Documentation](https://github.com/youmssi/donka-docs) · [Packs](https://github.com/youmssi/donka/blob/develop/packs/README.md) ·
+[Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Licence](LICENSE)
+
 Build a binary statistical scorecard with [OptBinning](https://github.com/guillermo-navas-palencia/optbinning)
 and export it as a Donka pack (format v1). The tool runs on the data scientist's machine;
 training data is not uploaded to Studio or copied into the generated pack.
