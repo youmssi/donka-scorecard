@@ -25,10 +25,17 @@
 
 ## Introduction
 
-donka-scorecard builds a binary statistical scorecard with
-[OptBinning](https://github.com/guillermo-navas-palencia/optbinning) and exports it as a Donka
-pack (format v1), ready to import into [Donka Studio](https://github.com/youmssi/donka). It runs on
-the data scientist's machine: training data is not uploaded to Studio or copied into the pack.
+donka-scorecard is a command-line tool for data scientists. From a CSV of past outcomes and a
+JSON config, it bins the features with
+[OptBinning](https://github.com/guillermo-navas-palencia/optbinning), fits a logistic regression,
+turns it into points per bin, measures it on a later out-of-time window and writes a model
+report. It runs on the data scientist's machine: training data is not uploaded anywhere or
+copied into what it produces.
+
+What it produces is a Donka pack (format v1): the scorecard as a decision graph, its input
+contract and sample scenarios, ready to import into
+[Donka Studio](https://github.com/youmssi/donka), the business rules management system, where
+the scorecard is tested, approved and released like any other rule.
 
 ## Features
 
@@ -42,12 +49,31 @@ the data scientist's machine: training data is not uploaded to Studio or copied 
 
 ## How it fits
 
+The tool stops at the pack: it calls no Donka service. Studio checks the pack on import, and the
+released scorecard is served by the [Donka Runtime](https://github.com/youmssi/donka-runtime).
+
+```mermaid
+flowchart LR
+    csv["CSV of past outcomes<br/>+ JSON config"] --> tool
+    subgraph tool["donka-scorecard · this repository"]
+        bin["Binning<br/>OptBinning"] --> fit["Logistic regression<br/>and points"]
+        fit --> check["Out-of-time<br/>Gini and KS"]
+    end
+    tool --> pack["Pack<br/>graph, contract, scenarios"]
+    tool --> report["Model report"]
+    pack -- "Projects → From a pack" --> studio["Donka Studio"]
+    studio -- "released scorecard" --> runtime["Donka Runtime"]
+    style tool fill:#e8eef7,stroke:#1d4f91,stroke-width:2px
 ```
-CSV + config ──▶ donka-scorecard ──▶ pack (graph, contract, scenarios) + model report
-                                         │
-                                         ▼
-                     Donka Studio: Projects → From a pack → test, approve, release
-```
+
+## Stack
+
+| Part | Technology |
+| --- | --- |
+| Language | Python 3.11 to 3.13, managed with uv |
+| Modelling | OptBinning 1.1, scikit-learn 1.9, pandas 3 |
+| Pack checks | jsonschema, against the pack format |
+| Quality | ruff, pytest with a 70% coverage floor |
 
 ## Quick start
 
