@@ -58,6 +58,9 @@ jobs:
           repository: youmssi/donka
           ref: 0c2233ef798b3f6de11b33ea7284a7efa28cab3c
           path: studio
+          # Studio is proprietary and its repository becomes private: STUDIO_READ_TOKEN, a
+          # fine-grained token with read-only Contents access to youmssi/donka, reads it then.
+          token: ${{ secrets.STUDIO_READ_TOKEN || github.token }}
           persist-credentials: false
       - run: cp -R ../examples/dist/statistical-scorecard-example packs/statistical-scorecard-example
         working-directory: studio
